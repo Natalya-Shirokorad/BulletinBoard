@@ -1,0 +1,9 @@
+{% extends "base/default.html" %}
+{% block title %}
+     Неверно введен код
+{% endblock title %}
+
+{% block content %}
+<h3> Код активации введен не верно</h3>
+    <a href="{% url 'account_inactive' %}" class="btn btn-outline-primary bnt-sm">Ввести код еще раз</a>
+{% endblock content %}

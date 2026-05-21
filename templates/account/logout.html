@@ -1,0 +1,35 @@
+{% extends "account/base_manage.html" %}
+{% load allauth i18n %}
+
+{% block head_title %}
+    {% trans "Sign Out" %}
+{% endblock head_title %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-sm border-0 text-center">
+                <div class="card-body">
+                    <h2 class="card-title text-danger mb-3">{% trans "Sign Out" %}</h2>
+                    <p class="card-text mb-4">{% trans "Вы уверены, что хотите выйти из системы?" %}</p>
+
+                    <form method="post" action="{% url 'account_logout' %}">
+                        {% csrf_token %}
+                        {{ redirect_field }}
+
+                        <div class="d-flex justify-content-center gap-3">
+                            <a href="#" onclick="history.back();" class="btn btn-outline-success">
+                                {% trans "Cancel" %}
+                            </a>
+                            <button type="submit" class="btn btn-danger">
+                                {% trans "Sign Out" %}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

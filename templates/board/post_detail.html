@@ -1,0 +1,73 @@
+{% extends "base/default.html" %}
+
+{% block title %}
+Объявление "{{ post.title }}"
+{% endblock title %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-body position-relative">
+                    <h2 class="card-title text-primary mb-2">{{ post.title }}</h2>
+                    <h6 class="card-subtitle mb-2 text-muted">
+                        Категория: {{ post.category }} | Автор: {{ post.user.username }}
+                    </h6>
+                    <div class="text-muted mb-3 small">
+                        Опубликовано: {{ post.date|date:"d.m.Y H:i" }}
+                    </div>
+
+                    {% if request.user == post.user %}
+                    <div class="text-end mb-3">
+                        <a href="{% url 'post_update' post.pk %}" class="btn btn-outline-secondary btn-sm">
+                            ✏️ Изменить
+                        </a>
+                    </div>
+                    {% endif %}
+
+                    <div class="card-text ck-content">
+                        {{ post.content|safe }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-body">
+                    <h4 class="mb-3">Добавить отклик</h4>
+                    <form action="" method="post">
+                        {% csrf_token %}
+                        {{ form_reply.as_p }}
+                        <button type="submit" class="btn btn-primary">Отправить</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h4 class="mb-3">Все отклики</h4>
+                    {% if post.reply_set.all %}
+                        {% for reply in post.reply_set.all %}
+                            <div class="mb-3 p-3 border rounded bg-light">
+                                <div class="small text-muted mb-1">
+                                    Автор: {{ reply.user.username }} | {{ reply.date|date:"d.m.Y H:i" }}
+                                </div>
+                                <div>{{ reply.content }}</div>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="text-muted">Еще нет откликов!</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+{% endblock content %}

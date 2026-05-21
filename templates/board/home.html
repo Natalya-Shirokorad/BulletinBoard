@@ -1,0 +1,40 @@
+{% extends "base/default.html" %}
+{% load static %}
+
+{% block title %}
+Главная страница
+{% endblock title %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="jumbotron p-5 rounded text-white text-center">
+        <div class="bg-dark bg-opacity-50 p-4 rounded">
+            <h1 class="display-4 fw-bold">Добро пожаловать на <br> <span class="table-light">«Доску объявлений»</span>!
+            </h1>
+            <p class="lead">Здесь вы можете найти новые объявления или создать свои собственные.</p>
+            <a href="{% url 'post_list' %}" class="btn btn-primary btn-lg mt-3">Посмотреть объявления</a>
+        </div>
+    </div>
+</div>
+
+<div class="row text-center mt-5">
+    <div class="col-md-4 mb-4">
+        <div class="p-4 border rounded shadow-sm h-100">
+            <h3>📌 Легко и быстро</h3>
+            <p>Создавайте и просматривайте объявления всего в несколько кликов.</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="p-4 border rounded shadow-sm h-100">
+            <h3><a href="#" style="text-decoration: none; color: black">💬 Отклики</a></h3>
+            <p>Получайте отклики на ваши объявления и общайтесь с другими пользователями.</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="p-4 border rounded shadow-sm h-100">
+            <h3>🗂️ Гибкая организация</h3>
+            <p>Удобный фильтр поможет быстро найти все отклики на ваши объявления.</p>
+        </div>
+    </div>
+</div>
+{% endblock content %}

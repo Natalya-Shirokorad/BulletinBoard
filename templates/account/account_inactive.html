@@ -1,0 +1,21 @@
+{% extends "base/default.html" %}
+
+{% block title %}
+     Активация аккаунта
+{% endblock title %}
+
+{% block content %}
+<h3> Введите код активации</h3>
+    <form action="{% url 'confirm_user' %}" method="post" class="mt-3">
+    {% csrf_token %}
+        <label>
+            <input type="text" name="code" placeholder="Введите код активации">
+
+        </label>
+            <p>
+                <div class="mt-3">
+                    <button type="submit" class="btn btn-outline-success">Активировать</button>
+                </div>
+            </p>
+    </form>
+{% endblock content %}

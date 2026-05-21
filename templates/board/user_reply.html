@@ -1,0 +1,58 @@
+{% extends "base/default.html" %}
+{% load static %}
+{#{% load form_tags %}#}
+
+{% block title %}Отклики{% endblock title %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="text-center mb-4">
+                <h1 class="fw-bold">💬 Отклики на мои объявления</h1>
+                <p class="text-muted">Просматривайте, принимайте или удаляйте отклики пользователей на ваши посты</p>
+            </div>
+
+            <form action="" method="get" class="filter-row justify-content-center mb-4">
+                <div class="filter-field">
+                    {{ filterset.form.post }}
+                </div>
+                <div class="filter-submit">
+                    <button type="submit" class="btn btn-primary">Применить</button>
+                </div>
+            </form>
+            {% if replies %}
+            {% for reply in replies %}
+            <div class="card mb-3 shadow-sm border-0">
+                <div class="card-body">
+                    <p class="card-text mb-2">
+                        <strong>Комментарий:</strong> {{ reply.content }}
+                    </p>
+                    <p class="mb-3">
+                        <strong>Статус:</strong>
+                        {% if reply.status %}
+                        <span class="badge bg-success">Принят</span>
+                        {% else %}
+                        <span class="badge bg-secondary">Не принят</span>
+                        {% endif %}
+                    </p>
+                    {% if not reply.status %}
+                    <div class="d-flex gap-2">
+                        <a href="#"
+                           class="btn btn-outline-success btn-sm">Принять</a>
+                        <a href="#"
+                           class="btn btn-outline-danger btn-sm">Удалить</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div class="text-center py-5">
+                <h4 class="text-muted">Еще нет откликов 😔</h4>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock content %}
